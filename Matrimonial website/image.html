@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Eleanor Pena Profile Popup</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <link rel="stylesheet" href="profile-popup.css">
+  <style>
+    /* profile-popup.css */
+body {
+  background: #e7e4f5;
+  font-family: Arial, sans-serif;
+  margin: 0;
+}
+#modalBg {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(44,44,70,0.18);
+  z-index: 100;
+  display: none;
+}
+#profileModal {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #e7e4f5;
+  border-radius: 14px;
+  box-shadow: 0 8px 32px rgba(32,32,80,0.16);
+  min-width: 420px;
+  max-width: 750px;
+  padding: 32px 38px;
+  z-index: 101;
+  display: none;
+}
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  background: none;
+  border: 1.5px solid #888;
+  border-radius: 6px;
+  font-size: 1.7em;
+  color: #222;
+  cursor: pointer;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.modal-flex {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+}
+.profile-photo {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 18px;
+  box-shadow: 0 4px 18px rgba(32,32,80,0.13);
+  margin-bottom: 10px;
+  display: block;
+}
+.left-details {
+  font-size: 1.08em;
+  margin-top: 10px;
+}
+.left-details div {
+  margin-bottom: 7px;
+}
+.right-details-title {
+  font-size: 1.23em;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+.right-details-list {
+  font-size: 1.08em;
+  margin-bottom: 32px;
+}
+.right-details-list div {
+  margin-bottom: 7px;
+}
+.profile-btn {
+  background: #182053;
+  color: #fff;
+  padding: 15px 0;
+  width: 250px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1.12em;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(32,32,80,0.09);
+  margin: 0 auto;
+  display: block;
+}
+@media (max-width:700px) {
+  #profileModal {
+    min-width: 92vw;
+    max-width: 97vw;
+    padding: 8vw 3vw 8vw 3vw;
+  }
+  .modal-flex {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .profile-photo {
+    width: 60vw;
+    height: 60vw;
+    margin: auto;
+  }
+}
+
+  </style>
+</head>
+<body>
+  <div id="profileModal">
+    <button id="closeModalBtn" class="modal-close" type="button" onclick="window.location.href='gallery.html'">&times;</button>
+    <div class="modal-flex">
+      <div>
+        <img src="images/pexels-photo-1065084.jpeg" alt="" class="profile-photo">
+        <div class="left-details">
+          <div><b>Name :</b> Eleanor Pena</div>
+          <div><b>ID :</b> ABC12345690</div>
+        </div>
+      </div>
+      <div class="right">
+        <div class="right-details-title">Basic Details About Eleanor Pena</div>
+        <div class="right-details-list">
+          <div><b>Name :</b> Eleanor Pena</div>
+          <div><b>ID :</b> ABC12345690</div>
+          <div><b>Age :</b> 25</div>
+          <div><b>DOB :</b> 05-05-2000</div>
+          <div><b>Gender :</b> Female</div>
+        </div>
+        <button class="profile-btn">Know More</button>
+      </div>
+    </div>
+  </div>
+  <div id="modalBg"></div>
+  <script>
+    document.getElementById('profileModal').style.display = 'block';
+    document.getElementById('modalBg').style.display = 'block';
+
+    document.getElementById('closeModalBtn').onclick = function() {
+      document.getElementById('profileModal').style.display = 'none';
+      document.getElementById('modalBg').style.display = 'none';
+    };
+    document.getElementById('modalBg').onclick = function() {
+      document.getElementById('profileModal').style.display = 'none';
+      document.getElementById('modalBg').style.display = 'none';
+    };
+  </script>
+</body>
+</html>

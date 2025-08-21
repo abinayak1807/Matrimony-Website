@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+    <style>
+       bod {
+      margin: 0;
+      font-family: Arial, Verdana, sans-serif;
+      background: #fff;
+    }
+      .pricing-section {
+      min-height: 100vh;
+      width: 100vw;
+      background: linear-gradient(180deg, #7622b7 0%, #02144e 42%, #fff 42%);
+      position: relative;
+      overflow: hidden;
+      padding-bottom: 55px;
+    }
+    .pricing-title {
+      text-align: center;
+      color: #fff;
+      padding-top: 44px;
+      font-size: 2.2em;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+    .pricing-subtitle {
+      text-align: center;
+      margin-top: 10px;
+      font-size: 1.28em;
+      font-weight: 500;
+      color: #fff;
+      letter-spacing: 0.7px;
+    }
+    .pricing-highlight {
+      color: #f8fb44;
+      font-weight: 700;
+    }
+    .pricing-desc {
+      text-align: center;
+      margin-top: 26px;
+      font-size: 1.08em;
+      color: #eee;
+      letter-spacing: 0.8px;
+      margin-bottom: 33px;
+    }
+
+    /* Animated circles */
+    .circle {
+      position: absolute;
+      border-radius: 50%;
+      z-index: 1;
+      opacity: 0.67;
+      animation: ballMove 2.5s ease-in-out infinite alternate;
+    }
+    .circle1 {
+      background: #a958fd;
+      width: 210px; height: 210px;
+      top: 66px; left: 90px;
+      animation-delay: 0s;
+    }
+    .circle2 {
+      background: #6648fb;
+      width: 160px; height: 160px;
+      top: 250px; left: 41px;
+      animation-delay: 0.5s;
+    }
+    .circle3 {
+      background: #775bdc;
+      width: 110px; height: 110px;
+      top: 345px; right: 12px;
+      animation-delay: 1s;
+    }
+    .circle4 {
+      background: #a958fd;
+      width: 150px; height: 150px;
+      top: 95px; right: 138px;
+      animation-delay: 1.5s;
+    }
+    .circle5 {
+      background: #6341b0;
+      width: 130px; height: 130px;
+      top: 175px; right: 72px;
+      animation-delay: 2s;
+    }
+    @keyframes ballMove {
+      0%   { transform: scale(0.8);}
+      60%  { transform: scale(1.15);}
+      100% { transform: scale(0.8);}
+    }
+
+    .wed-icons {
+      position: absolute;
+      top: 42px;
+      right: 58px;
+      z-index: 2;
+      opacity: 0.9;
+    }
+    .plan-cards {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      gap: 42px;
+      justify-content: center;
+      margin-top: 80px;
+      margin-bottom: 40px;
+    }
+    .plan-card {
+      min-width: 235px;
+      width: 310px;
+      background: #fff;
+      border-radius: 22px;
+      box-shadow: 0 8px 34px rgba(32,32,80,0.13);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 35px 17px 33px 17px;
+    }
+    .plan-bronze {
+      background: linear-gradient(180deg, #f14949 80%, #f99b9b 100%);
+      color: #fff;
+      margin-top: 80px;
+    }
+    .plan-gold {
+      background: linear-gradient(180deg, #f6dd54 90%, #fffbe1 100%);
+      color: #203082;
+      border: none;
+      margin-bottom: 80px;
+
+    }
+    .plan-silver {
+      background: linear-gradient(180deg, #54e55e 80%, #baf5cd 100%);
+      color: #182053;
+      margin-top: 80px;
+    }
+    .plan-title {
+      font-size: 1.36em;
+      font-weight: bold;
+      margin-bottom: 4px;
+      letter-spacing: 1.2px;
+      text-align: center;
+    }
+    .plan-desc {
+      font-size: .92em;
+      margin-bottom: 15px;
+      text-align: center;
+    }
+    .plan-count {
+      font-size: 1.22em;
+      font-weight: 700;
+      margin-bottom: 7px;
+    }
+    .plan-price {
+      font-size: 1.45em;
+      font-weight: bold;
+    }
+    .plan-unit {
+      font-size: 1em;
+      color: inherit;
+    }
+    .plan-btn {
+      background: #162253;
+      color: #fff;
+      font-size: 1.08em;
+      font-weight: bold;
+      border: none;
+      border-radius: 13px;
+      padding: 12px 0;
+      width: 76%;
+      margin: 18px auto 18px auto;
+      box-shadow: 0 1px 4px rgba(32,32,80,0.13);
+      cursor: pointer;
+      transition: background 0.13s;
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 0.9px;
+    }
+    .plan-bronze .plan-btn {background:#152142;}
+    .plan-gold .plan-btn {background:#203082;}
+    .plan-silver .plan-btn {background:#203082;}
+    .plan-btn:hover { background: #254091;}
+    .plan-features {
+      margin: 0;
+      padding: 0;
+      margin-top: 9px;
+      margin-bottom: 0;
+      font-size: 1em;
+      line-height: 2.22;
+      list-style: none;
+      width: 93%;
+      color: inherit;
+    }
+    .plan-features li {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .plan-features li svg {
+      width: 18px;
+      height: 18px;
+      stroke: #233183;
+      stroke-width: 2;
+      fill: none;
+    }
+    .plan-bronze .plan-features li svg {
+      stroke: #fff;
+    }
+    .plan-gold .plan-features li svg {
+      stroke: #233183;
+    }
+    .plan-silver .plan-features li svg {
+      stroke: #203082;
+    }
+    @media(max-width:1000px){
+      .plan-cards{
+        flex-direction:column;
+        gap: 28px;
+        align-items: center;
+      }
+      .plan-card{ width:90vw;}
+    }
+    @media(max-width:700px){
+      .pricing-title{ font-size:1.22em;}
+      .plan-card{padding:20px 10px;}
+    }
+    </style>
+</head>
+<body>
+      <!-- TOP NAV -->
+  <div class="top-bar">
+    <div class="top-left"><img src="images/logo1.PNG" height="60px" alt=""> Wedding Matrimony</div>
+    <div class="top-right">
+      <a href="index.html">About</a>
+      <a href="#" id="faqBtn">FAQ</a> 
+      <a href="#" id="contactBtn">Contact</a>
+      <a href="#"><img src="images/profile (1).png" height="60px"></a>
+    </div>
+  </div>
+
+  <!-- SECOND NAV -->
+  <nav class="main-navbar">
+    <strong class="brand2"><img src="images/logo2.PNG" alt="">Wedding Matrimony</strong>
+    <div class="menu">
+      <a href="#" onclick="toggleExplore()">Explore ⮟</a>
+      <a href="plans.html">Plans</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="dashboard.html">Dashboard</a>
+    </div>
+    <button class="register-btn" type="button" onclick="window.location.href='register.html'">Register</button>
+  </nav>
+  <!--contanct form-->
+ <div id="contactDropdown" class="contact-dropdown">
+   <div class="container">
+        <h2>CONTACT TO US EASY AND FAST</h2>
+        <div class="form-area">
+            <div class="form-decor">
+                <img src="images/contact logo.PNG" alt="Butterflies" class="butterflies">
+            </div>
+            <form>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="mail">Mail-Id</label>
+                        <input type="email" id="mail">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="text" id="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="send-btn">Send Enquiry</button>
+            </form>
+        </div>
+    </div>
+  </div>
+</div>
+
+<!-- faq dropdown (place after navbar) -->
+<div id="faqDropdown" class="faq-dropdown">
+  <span id="closeFaq" class="close-btn">×</span>
+  <h3>Frequently Asked Questions</h3>
+
+  <div class="accordion-item">
+    <div class="accordion-header">How Matrimony Works ? <span class="icon">+</span></div>
+    <div class="accordion-body">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</div>
+  </div>
+  <div class="accordion-item">
+      <div class="accordion-header">Printing and typesetting industry? <span class="icon">+</span></div>
+      <div class="accordion-body">Lorem ipsum text...</div>
+  </div>
+  <div class="accordion-item">
+      <div class="accordion-header">Why do we use it? <span class="icon">+</span></div>
+      <div class="accordion-body">It is a long established fact...</div>
+  </div>
+  <div class="accordion-item">
+      <div class="accordion-header">There are many variants of passages?<span class="icon">+</span></div>
+      <div class="accordion-body">Lorem ipsum text...</div>
+  </div>
+  <div class="accordion-item">
+      <div class="accordion-header">Where can i get some? <span class="icon">+</span></div>
+      <div class="accordion-body">It is a long established fact...</div>
+  </div>
+</div>
+
+<!-- SLIDE-DOWN EXPLORE PANEL -->
+<div id="exploreOverlay" class="explore-overlay">
+  <div class="overlay-header">
+    <h2>Explore Category</h2>
+    <span class="close-btn" onclick="toggleExplore()">✖</span>
+  </div>
+
+  <div class="card-container">
+    <div class="card">
+      <div class="card-img" style="background-image:url('images/pexels-photo-413959.jpeg')"></div>
+      <h3>Browse Profiles</h3>
+      <p>1200+ verified profiles</p>
+      <button class="detail-btn">More Details</button>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background-image:url('images/istockphoto-1432006104-612x612.webp')"></div>
+      <h3>Wedding page</h3>
+      <p>Make Reservation</p>
+      <button class="detail-btn">More Details</button>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background-image:url('images/istockphoto-929904308-612x612.webp')"></div>
+      <h3>All Services</h3>
+      <p>Catering, Stage Decor Etc..</p>
+      <button class="detail-btn">More Details</button>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background-image:url('images/free-photo-of-close-up-of-couple-showing-rings-on-hands.jpeg')"></div>
+      <h3>Join Us</h3>
+      <p>Join Us for More</p>
+      <button class="detail-btn">More Details</button>
+    </div>
+  </div>
+</div>
+<div class="bod">
+<div class="pricing-section">
+    <div class="circle circle1"></div>
+    <div class="circle circle2"></div>
+    <div class="circle circle3"></div>
+    <div class="circle circle4"></div>
+    <div class="circle circle5"></div>
+    <div class="wed-icons">
+      <!-- Decorative wedding couple SVG (replace with your SVG as needed) -->
+      <svg width="85" height="70" viewBox="0 0 60 50"><circle cx="20" cy="35" r="10" fill="#140647"/><circle cx="45" cy="35" r="10" fill="#140647"/><text x="20" y="33" font-size="16" fill="#140647">&#10084;</text></svg>
+    </div>
+    <div class="pricing-title">Pricing<br>GET STARTTED<br>PICK YOUR <span class="pricing-highlight">PLAN NOW</span></div>
+    <div class="pricing-desc">LOREM IPSUM IS SIMPLY DUMMY TEXT OF THE PRINTING AND TYPESETTING INDUSTRY.</div>
+    <div class="plan-cards">
+      <div class="plan-card plan-bronze">
+        <div class="plan-title">BRONZE</div>
+        <div class="plan-desc">Printer Took A Type And Scrambled</div>
+        <div class="plan-count">100 Profile View <svg viewBox="0 0 24 24"><path d="M2 12L6 12M6 12L7.5 13.5M6 12L7.5 10.5M6 12H18M18 12L16.5 13.5M18 12L16.5 10.5M18 12H22" stroke="currentColor" stroke-width="2" fill="none"></path></svg></div>
+        <div class="plan-price">$150<span class="plan-unit">/Month</span></div>
+        <button class="plan-btn">GET PLAN</button>
+        <ul class="plan-features">
+          <li><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="currentColor"/></svg>100 Premium Profiles view /mo</li>
+          <li><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="currentColor"/></svg>Free user profile can view</li>
+          <li><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="currentColor"/></svg>View contact details</li>
+          <li><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="currentColor"/></svg>Send interest</li>
+          <li><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="currentColor"/></svg>Start Chat</li>
+        </ul>
+      </div>
+      <div class="plan-card plan-gold">
+        <div class="plan-title">GOLD</div>
+        <div class="plan-desc">Printer Took A Type And Scrambled</div>
+        <div class="plan-count">1000 Profile View <svg viewBox="0 0 24 24"><path d="M2 12L6 12M6 12L7.5 13.5M6 12L7.5 10.5M6 12H18M18 12L16.5 13.5M18 12L16.5 10.5M18 12H22" stroke="currentColor" stroke-width="2" fill="none"></path></svg></div>
+        <div class="plan-price">$350<span class="plan-unit">/Month</span></div>
+        <button class="plan-btn">GET PLAN</button>
+        <ul class="plan-features">
+          <li><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="currentColor"/></svg>1000 Premium Profiles view /mo</li>
+          <li><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="currentColor"/></svg>Free user profile can view</li>
+          <li><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="currentColor"/></svg>View contact details</li>
+          <li><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="currentColor"/></svg>Send interest</li>
+          <li><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="currentColor"/></svg>Start Chat</li>
+        </ul>
+      </div>
+      <div class="plan-card plan-silver">
+        <div class="plan-title">SILVER</div>
+        <div class="plan-desc">Printer Took A Type And Scrambled</div>
+        <div class="plan-count">500 Profile View <svg viewBox="0 0 24 24"><path d="M2 12L6 12M6 12L7.5 13.5M6 12L7.5 10.5M6 12H18M18 12L16.5 13.5M18 12L16.5 10.5M18 12H22" stroke="currentColor" stroke-width="2" fill="none"></path></svg></div>
+        <div class="plan-price">$250<span class="plan-unit">/Month</span></div>
+        <button class="plan-btn">GET PLAN</button>
+        <ul class="plan-features">
+          <li><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="currentColor"/></svg>500 Premium Profiles view /mo</li>
+          <li><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="currentColor"/></svg>Free user profile can view</li>
+          <li><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="currentColor"/></svg>View contact details</li>
+          <li><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="currentColor"/></svg>Send interest</li>
+          <li><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6" stroke="currentColor"/></svg>Start Chat</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Footer Section -->
+<footer class="footer">
+  <div class="footer-container">
+    
+    <!-- Get in Touch -->
+    <div class="footer-col">
+      <h4>Get In Touch</h4>
+      <p><i class="fa fa-map-marker"></i> 123 road, Chennai</p>
+      <p><i class="fa fa-phone"></i> 9876543210</p>
+      <p><i class="fa fa-envelope"></i> abcmatrimony@gmail.com</p>
+    </div>
+
+    <!-- Resources -->
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Guide</a></li>
+      </ul>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Safety Information</a></li>
+        <li><a href="#">Cancellation Options</a></li>
+      </ul>
+    </div>
+
+    <!-- Social Links -->
+    <div class="footer-col">
+      <h4>FOLLOW US</h4>
+      <div class="social-icons">
+        <a href="#"><img src="images/instagram.png" height="50px" width="50px" alt="instagram"></a>
+        <a href="#"><img src="images/whatsapp.png"  height="50px" width="50px" alt="whatsapp"></i></a>
+        <a href="#"><img src="images/facebook.png"  height="50px" width="50px" alt="facebook"></a>
+      </div>
+    </div>
+
+      <!-- Download App -->
+<div class="footer-col">
+  <h4>Download Our APP</h4>
+  <div class="app-links">
+    <a href="#"><img src="images/app.PNG" height="70px" width="100px"  alt="Google Play"></a>
+  </div>
+</div>
+</div>
+</footer>
+
+</body>
+</html>

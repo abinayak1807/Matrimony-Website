@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style1.css">
+    <script src="script.js"></script>
+    <style>
+        /* profile-details.css */
+
+
+.profile-container {
+  width: 100vw;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.profile-box {
+  position: relative;
+  background: #fff;
+  border-radius: 17px;
+  box-shadow: 0 8px 32px rgba(32,32,80,0.15);
+  display: flex;
+  gap: 48px;
+  align-items: flex-start;
+  padding: 44px 54px 48px 54px;
+  min-width: 720px;
+}
+
+.profile-left {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.profile-img {
+  width: 180px;
+  height: 180px;
+  border-radius: 18px;
+  object-fit: cover;
+  box-shadow: 0 4px 18px rgba(32,32,80,0.13);
+  margin-bottom: 13px;
+  background: #ebeaf2;
+}
+
+.profile-basic {
+  margin-top: 7px;
+  font-size: 1.1em;
+  color: #232242;
+}
+
+.profile-basic div {
+  margin-bottom: 8px;
+}
+
+.profile-right {
+  flex: 1;
+  min-width: 320px;
+}
+
+.profile-title {
+  font-size: 1.23em;
+  font-weight: bold;
+  margin-bottom: 22px;
+  letter-spacing: 0.5px;
+}
+
+.profile-details {
+  font-size: 1.08em;
+  margin-bottom: 36px;
+  line-height: 1.7;
+  color: #232242;
+}
+
+.profile-details div {
+  margin-bottom: 8px;
+}
+
+.chat-btn {
+  background: #182053;
+  color: #fff;
+  padding: 18px 0;
+  width: 320px;
+  border: none;
+  border-radius: 9px;
+  font-size: 1.18em;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 2px 6px rgba(32,32,80,0.10);
+  margin: 0 auto;
+  display: block;
+  transition: background 0.15s;
+}
+
+.chat-btn:hover {
+  background: #253091;
+}
+
+.heart-icon {
+  position: absolute;
+  top: 24px;
+  right: 32px;
+  z-index: 2;
+}
+
+@media (max-width:950px) {
+  .profile-box {
+    min-width: 0;
+    padding: 9vw 4vw 10vw 4vw;
+    gap: 20px;
+    flex-direction: column;
+    align-items: flex-start;
+    width: 98vw;
+    box-sizing: border-box;
+  }
+  .profile-right {
+    width: 100%;
+    min-width: 0;
+  }
+  .chat-btn {
+    width: 100%;
+  }
+  .heart-icon {
+    top: 18px;
+    right: 18px;
+  }
+}
+
+@media (max-width:600px) {
+  .profile-img {
+    width: 90vw;
+    height: 90vw;
+  }
+  .profile-box {
+    padding: 4vw 1vw 7vw 1vw;
+  }
+}
+    </style>
+</head>
+<body>
+      <!-- TOP NAV -->
+  <div class="top-bar">
+    <div class="top-left"><img src="images/logo1.PNG" height="60px" alt=""> Wedding Matrimony</div>
+    <div class="top-right">
+      <a href="index.html">About</a>
+      <a href="#" id="faqBtn">FAQ</a> 
+      <a href="#" id="contactBtn">Contact</a>
+      <a href="#"><img src="images/profile (1).png" height="60px"></a>
+    </div>
+  </div>
+
+  <!-- SECOND NAV -->
+  <nav class="main-navbar">
+    <strong class="brand2"><img src="images/logo2.PNG" alt="">Wedding Matrimony</strong>
+    <div class="menu">
+      <a href="#" onclick="toggleExplore()">Explore ⮟</a>
+      <a href="plans.html">Plans</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="dashboard.html">Dashboard</a>
+    </div>
+    <button class="register-btn" type="button" onclick="window.location.href='register.html'">Register</button>
+  </nav>
+  <!--contanct form-->
+ <div id="contactDropdown" class="contact-dropdown">
+   <div class="container">
+        <h2>CONTACT TO US EASY AND FAST</h2>
+        <div class="form-area">
+            <div class="form-decor">
+                <img src="images/contact logo.PNG" alt="Butterflies" class="butterflies">
+            </div>
+            <form>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="mail">Mail-Id</label>
+                        <input type="email" id="mail">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="text" id="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="send-btn">Send Enquiry</button>
+            </form>
+        </div>
+    </div>
+  </div>
+</div>
+
+<!-- faq dropdown (place after navbar) -->
+<div id="faqDropdown" class="faq-dropdown">
+  <span id="closeFaq" class="close-btn">×</span>
+  <h3>Frequently Asked Questions</h3>
+
+  <div class="accordion-item">
+    <div class="accordion-header">How Matrimony Works ? <span class="icon">+</span></div>
+    <div class="accordion-body">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</div>
+  </div>
+  <div class="accordion-item">
+      <div class="accordion-header">Printing and typesetting industry? <span class="icon">+</span></div>
+      <div class="accordion-body">Lorem ipsum text...</div>
+  </div>
+  <div class="accordion-item">
+      <div class="accordion-header">Why do we use it? <span class="icon">+</span></div>
+      <div class="accordion-body">It is a long established fact...</div>
+  </div>
+  <div class="accordion-item">
+      <div class="accordion-header">There are many variants of passages?<span class="icon">+</span></div>
+      <div class="accordion-body">Lorem ipsum text...</div>
+  </div>
+  <div class="accordion-item">
+      <div class="accordion-header">Where can i get some? <span class="icon">+</span></div>
+      <div class="accordion-body">It is a long established fact...</div>
+  </div>
+</div>
+
+<!-- SLIDE-DOWN EXPLORE PANEL -->
+<div id="exploreOverlay" class="explore-overlay">
+  <div class="overlay-header">
+    <h2>Explore Category</h2>
+    <span class="close-btn" onclick="toggleExplore()">✖</span>
+  </div>
+
+  <div class="card-container">
+    <div class="card">
+      <div class="card-img" style="background-image:url('images/pexels-photo-413959.jpeg')"></div>
+      <h3>Browse Profiles</h3>
+      <p>1200+ verified profiles</p>
+      <button class="detail-btn">More Details</button>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background-image:url('images/istockphoto-1432006104-612x612.webp')"></div>
+      <h3>Wedding page</h3>
+      <p>Make Reservation</p>
+      <button class="detail-btn">More Details</button>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background-image:url('images/istockphoto-929904308-612x612.webp')"></div>
+      <h3>All Services</h3>
+      <p>Catering, Stage Decor Etc..</p>
+      <button class="detail-btn">More Details</button>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background-image:url('images/free-photo-of-close-up-of-couple-showing-rings-on-hands.jpeg')"></div>
+      <h3>Join Us</h3>
+      <p>Join Us for More</p>
+      <button class="detail-btn">More Details</button>
+    </div>
+  </div>
+</div>
+
+ <div class="profile-container">
+    <div class="profile-box">
+      <div class="profile-left">
+        <img src="images/pexels-photo-1065084.jpeg" alt="" class="profile-img">
+        <div class="profile-basic">
+          <div><b>Name :</b> Eleanor Pena</div>
+          <div><b>ID :</b> ABC12345690</div>
+        </div>
+      </div>
+      <div class="profile-right">
+        <div class="profile-title">Basic Details About Eleanor Pena</div>
+        <div class="profile-details">
+          <div><b>Name :</b> Eleanor Pena</div>
+          <div><b>DOB :</b> 05-05-2000</div>
+          <div><b>Age :</b> 25</div>
+          <div><b>Gender :</b> Female</div>
+          <div><b>Address :</b> 1/3, church street, central chennai</div>
+          <div><b>Religion :</b> Christion</div>
+          <div><b>Caste :</b> Nadar</div>
+          <div><b>Qualification :</b> B.E(ECE)</div>
+          <div><b>Work :</b> Office chennai</div>
+          <div><b>Status :</b> Single</div>
+          <div><b>Heroscope :</b> Pisces</div>
+        </div>
+        <button class="chat-btn">Chat With Pena</button>
+      </div>
+      <div class="heart-icon">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.45-5.236-9.497-7.428A6.502 6.502 0 016.497 3a6.485 6.485 0 015.503 3.41A6.484 6.484 0 0117.503 3a6.502 6.502 0 014.003 10.572C19.45 15.764 12 21 12 21z" stroke="#292b2f" stroke-width="2" fill="#fff"/></svg>
+      </div>
+    </div>
+  </div>
+   <div class="profile-container">
+    <div class="profile-box">
+      <div class="profile-left">
+        <img src="images/pexels-photo-2379004.jpeg" alt="" class="profile-img">
+        <div class="profile-basic">
+          <div><b>Name :</b> Eleanor Pena</div>
+          <div><b>ID :</b> ABC12345690</div>
+        </div>
+      </div>
+      <div class="profile-right">
+        <div class="profile-title">Basic Details About Eleanor Pena</div>
+        <div class="profile-details">
+          <div><b>Name :</b> Eleanor Pena</div>
+          <div><b>DOB :</b> 05-05-2000</div>
+          <div><b>Age :</b> 25</div>
+          <div><b>Gender :</b> Female</div>
+          <div><b>Address :</b> 1/3, church street, central chennai</div>
+          <div><b>Religion :</b> Christion</div>
+          <div><b>Caste :</b> Nadar</div>
+          <div><b>Qualification :</b> B.E(ECE)</div>
+          <div><b>Work :</b> Office chennai</div>
+          <div><b>Status :</b> Single</div>
+          <div><b>Heroscope :</b> Pisces</div>
+        </div>
+        <button class="chat-btn">Chat With Pena</button>
+      </div>
+      <div class="heart-icon">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.45-5.236-9.497-7.428A6.502 6.502 0 016.497 3a6.485 6.485 0 015.503 3.41A6.484 6.484 0 0117.503 3a6.502 6.502 0 014.003 10.572C19.45 15.764 12 21 12 21z" stroke="#292b2f" stroke-width="2" fill="#fff"/></svg>
+      </div>
+    </div>
+  </div>
+   <div class="profile-container">
+    <div class="profile-box">
+      <div class="profile-left">
+        <img src="images/pexels-photo-1081606.jpeg" alt="" class="profile-img">
+        <div class="profile-basic">
+          <div><b>Name :</b> Eleanor Pena</div>
+          <div><b>ID :</b> ABC12345690</div>
+        </div>
+      </div>
+      <div class="profile-right">
+        <div class="profile-title">Basic Details About Eleanor Pena</div>
+        <div class="profile-details">
+          <div><b>Name :</b> Eleanor Pena</div>
+          <div><b>DOB :</b> 05-05-2000</div>
+          <div><b>Age :</b> 25</div>
+          <div><b>Gender :</b> Female</div>
+          <div><b>Address :</b> 1/3, church street, central chennai</div>
+          <div><b>Religion :</b> Christion</div>
+          <div><b>Caste :</b> Nadar</div>
+          <div><b>Qualification :</b> B.E(ECE)</div>
+          <div><b>Work :</b> Office chennai</div>
+          <div><b>Status :</b> Single</div>
+          <div><b>Heroscope :</b> Pisces</div>
+        </div>
+        <button class="chat-btn">Chat With Pena</button>
+      </div>
+      <div class="heart-icon">
+        <svg width="34" height="34" viewBox="0 0 24 24" fill="none"><path d="M12 21s-7.45-5.236-9.497-7.428A6.502 6.502 0 016.497 3a6.485 6.485 0 015.503 3.41A6.484 6.484 0 0117.503 3a6.502 6.502 0 014.003 10.572C19.45 15.764 12 21 12 21z" stroke="#292b2f" stroke-width="2" fill="#fff"/></svg>
+      </div>
+    </div>
+  </div>
+
+
+
+<!-- Footer Section -->
+<footer class="footer">
+  <div class="footer-container">
+    
+    <!-- Get in Touch -->
+    <div class="footer-col">
+      <h4>Get In Touch</h4>
+      <p><i class="fa fa-map-marker"></i> 123 road, Chennai</p>
+      <p><i class="fa fa-phone"></i> 9876543210</p>
+      <p><i class="fa fa-envelope"></i> abcmatrimony@gmail.com</p>
+    </div>
+
+    <!-- Resources -->
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Guide</a></li>
+      </ul>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Safety Information</a></li>
+        <li><a href="#">Cancellation Options</a></li>
+      </ul>
+    </div>
+
+    <!-- Social Links -->
+    <div class="footer-col">
+      <h4>FOLLOW US</h4>
+      <div class="social-icons">
+        <a href="#"><img src="images/instagram.png" height="50px" width="50px" alt="instagram"></a>
+        <a href="#"><img src="images/whatsapp.png"  height="50px" width="50px" alt="whatsapp"></i></a>
+        <a href="#"><img src="images/facebook.png"  height="50px" width="50px" alt="facebook"></a>
+      </div>
+    </div>
+
+      <!-- Download App -->
+<div class="footer-col">
+  <h4>Download Our APP</h4>
+  <div class="app-links">
+    <a href="#"><img src="images/app.PNG" height="70px" width="100px"  alt="Google Play"></a>
+  </div>
+</div>
+</div>
+</footer>
+
+</body>
+</html>

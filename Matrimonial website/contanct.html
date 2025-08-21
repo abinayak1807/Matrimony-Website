@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style1.css">
+    <script src="script.js"></script>
+    <style>
+    .topbar {
+      font-family: 'Poppins', sans-serif;
+      background-color: #e9e8f6;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+    }
+
+    .container {
+      display: flex;
+      width: 90%;
+      max-width: 1000px;
+      margin: 30px;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: #fff;
+      width: 250px;
+      padding: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      border-radius: 5px;
+    }
+
+    .sidebar img {
+      width: 100%;
+      border-radius: 10px;
+      margin-bottom: 15px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      margin: 20px 0;
+      font-size: 25px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      color: #000;
+    }
+
+    .sidebar ul li span {
+      margin-right: 15px;
+      font-size: 25px;
+      font-weight: bolder;
+    }
+
+    .sidebar ul li.active {
+      color: #4a3aff;
+      font-weight: bold;
+    }
+
+    /* Profile Section */
+    .profile-section {
+      flex: 1;
+      background: transparent;
+      margin-left: 30px;
+    }
+
+    .profile-section h2 {
+      margin-bottom: 20px;
+      font-size: 25px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .profile-details p {
+      font-size: 20px;
+      margin: 10px 0;
+    }
+
+    .profile-details strong {
+      font-weight: 600;
+    }
+
+    .update-btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 25px;
+      background: #162d6d;
+      color: #fff;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      box-shadow: 2px 3px 6px rgba(0,0,0,0.3);
+    }
+
+    .update-btn:hover {
+      background: #0e1f4a;
+    }
+    /* Request Section */
+    .request-section {
+      margin-top: 50px;
+    }
+
+    .request-section h2 {
+      font-size: 22px;
+      margin-bottom: 20px;
+    }
+
+    .request-card {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      background: #fff;
+      padding: 20px;
+      border-radius: 5px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+      margin-bottom: 20px;
+    }
+
+    .request-left {
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .request-left img {
+      width: 120px;
+      height: 120px;
+      border-radius: 8px;
+      object-fit: cover;
+      margin-right: 20px;
+    }
+
+    .request-info h3 {
+      margin: 0 0 10px;
+    }
+
+    .request-info p {
+      margin: 5px 0;
+      font-size: 14px;
+    }
+
+    .view-btn {
+      background: #162d6d;
+      color: #fff;
+      padding: 8px 18px;
+      border: none;
+      border-radius: 5px;
+      font-size: 14px;
+      margin-top: 10px;
+      cursor: pointer;
+      box-shadow: 2px 3px 6px rgba(0,0,0,0.3);
+    }
+
+    .request-right {
+      text-align: right;
+    }
+
+    .btn-group {
+      margin-bottom: 15px;
+    }
+
+    .add-btn, .remove-btn {
+      padding: 8px 15px;
+      border: none;
+      border-radius: 20px;
+      color: #fff;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      margin: 0 5px;
+    }
+
+    .add-btn {
+      background: green;
+    }
+
+    .remove-btn {
+      background: red;
+    }
+
+    .request-time {
+      font-size: 13px;
+      color: #333;
+    }
+  .chart-container {
+      background: #fff;
+      box-shadow: 0 2px 8px rgba(60,60,120,0.08);
+      margin: 40px auto;
+      width: 600px;
+      padding: 32px 24px 24px 24px;
+      border-radius: 4px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+    .chart-title {
+      font-weight: bold;
+      font-size: 1.5em;
+      margin-bottom: 10px;
+      text-align: left;
+    }
+    canvas {
+      width: 100% !important;
+      height: 300px !important;
+      margin-top: 10px;
+    }
+    .modal {
+  display: none; 
+  position: fixed;
+  top: 0; left: 0;
+  width: 60%; height: 100%;
+  background: rgba(0,0,0,0.5);
+  z-index: 1000;
+}
+
+.modal-content {
+  background: #f5f5ff;
+  padding: 20px;
+  border-radius: 10px;
+  width: 60%;
+  margin: 80px auto;
+  position: relative;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px; right: 15px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+.img-grid {
+  display: flex;
+  gap: 15px;
+  margin: 15px 0;
+}
+.img-grid img {
+  width: 120px;
+  height: 150px;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+/*chat*/
+.small-chat-box {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #e7e4f5;
+  padding: 20px 18px 16px 18px;
+  border-radius: 8px;
+  box-shadow: 0 4px 16px rgba(32,32,80,0.12);
+  width: 210px;
+  min-height: 120px;
+  text-align: center;
+  z-index: 11;
+}
+.modal-bg {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(44,44,70,0.1);
+  z-index: 10;
+}
+.small-chat-box .close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  font-size: 20px;
+  color: #444;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+.small-chat-box .icon {
+  font-size: 30px;
+  color: #bbb;
+  margin-bottom: 10px;
+  display: block;
+}
+.small-chat-box .empty-text {
+  color: #3a3a3a;
+  font-size: 0.98em;
+}
+/*plan*/
+.plan-modal {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: #e7e4f5;
+  padding: 28px 30px 30px 30px;
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(32,32,80,0.16);
+  min-width: 500px;
+  max-width: 700px;
+  min-height: 500px;
+  text-align: left;
+  z-index: 20;
+}
+.plan-modal-title {
+  font-size: 1.3em;
+  font-weight: bold;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+}
+.plan-details-container {
+  display: flex;
+  gap: 32px;
+  justify-content: center;
+  align-items: flex-start;
+}
+.plan-card, .current-plan-card {
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 8px rgba(44,44,70,0.07);
+  padding: 26px 22px;
+  min-width: 220px;
+  max-width: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.plan-label {
+  color: #14206e;
+  font-size: 1.16em;
+  font-weight: bold;
+  margin-bottom: 6px;
+}
+.plan-desc {
+  font-size: 0.98em;
+  margin-bottom: 12px;
+  color: #888;
+}
+.plan-profile-view {
+  margin-bottom: 10px;
+}
+.plan-price {
+  margin-bottom: 12px;
+}
+.plan-features {
+  list-style: none;
+  padding-left: 0;
+  font-size: 0.98em;
+}
+.plan-features li {
+  margin-bottom: 5px;
+  padding-left: 17px;
+  position: relative;
+}
+.plan-features li:before {
+  content: '✔️';
+  position: absolute;
+  left: 0;
+  color: #203082;
+  font-size: 1em;
+}
+.current-plan-card .plan-icon {
+  text-align: center;
+}
+.upgrade-btn {
+  background: #203082;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 20px;
+  font-size: 1em;
+  box-shadow: 0 1px 4px rgba(32,32,80,0.09);
+  cursor: pointer;
+  margin-top: 0;
+}
+.plan-modal .close {
+  position: absolute;
+  top: 16px;
+  right: 22px;
+  font-size: 24px;
+  color: #444;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+.modal-bg {
+  display: none;
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(44,44,70,0.07);
+  z-index: 10;
+}
+@media (max-width: 650px) {
+  .plan-modal {
+    min-width: 96vw;
+    max-width: 98vw;
+    padding: 6vw 4vw;
+  }
+  .plan-details-container {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+}
+
+
+    </style>
+</head>
+<body>
+      <!-- TOP NAV -->
+  <div class="top-bar">
+    <div class="top-left"><img src="images/logo1.PNG" height="60px" alt=""> Wedding Matrimony</div>
+    <div class="top-right">
+      <a href="index.html">About</a>
+      <a href="#" id="faqBtn">FAQ</a> 
+      <a href="#" id="contactBtn">Contact</a>
+      <a href="contanct.html"><img src="images/profile (1).png" height="60px"></a>
+    </div>
+  </div>
+
+  <!-- SECOND NAV -->
+  <nav class="main-navbar">
+    <strong class="brand2"><img src="images/logo2.PNG" alt="">Wedding Matrimony</strong>
+    <div class="menu">
+      <a href="#" onclick="toggleExplore()">Explore ⮟</a>
+      <a href="plans.html">Plans</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="dashboard.html">Dashboard</a>
+    </div>
+    <button class="register-btn" type="button" onclick="window.location.href='register.html'">Register</button>
+  </nav>
+  <!--contanct form-->
+ <div id="contactDropdown" class="contact-dropdown">
+   <div class="container">
+        <h2>CONTACT TO US EASY AND FAST</h2>
+        <div class="form-area">
+            <div class="form-decor">
+                <img src="images/contact logo.PNG" alt="Butterflies" class="butterflies">
+            </div>
+            <form>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="mail">Mail-Id</label>
+                        <input type="email" id="mail">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="text" id="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="send-btn">Send Enquiry</button>
+            </form>
+        </div>
+    </div>
+  </div>
+</div>
+
+<!-- faq dropdown (place after navbar) -->
+<div id="faqDropdown" class="faq-dropdown">
+  <span id="closeFaq" class="close-btn">×</span>
+  <h3>Frequently Asked Questions</h3>
+
+  <div class="accordion-item">
+    <div class="accordion-header">How Matrimony Works ? <span class="icon">+</span></div>
+    <div class="accordion-body">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</div>
+  </div>
+  <div class="accordion-item">
+      <div class="accordion-header">Printing and typesetting industry? <span class="icon">+</span></div>
+      <div class="accordion-body">Lorem ipsum text...</div>
+  </div>
+  <div class="accordion-item">
+      <div class="accordion-header">Why do we use it? <span class="icon">+</span></div>
+      <div class="accordion-body">It is a long established fact...</div>
+  </div>
+  <div class="accordion-item">
+      <div class="accordion-header">There are many variants of passages?<span class="icon">+</span></div>
+      <div class="accordion-body">Lorem ipsum text...</div>
+  </div>
+  <div class="accordion-item">
+      <div class="accordion-header">Where can i get some? <span class="icon">+</span></div>
+      <div class="accordion-body">It is a long established fact...</div>
+  </div>
+</div>
+
+<!-- SLIDE-DOWN EXPLORE PANEL -->
+<div id="exploreOverlay" class="explore-overlay">
+  <div class="overlay-header">
+    <h2>Explore Category</h2>
+    <span class="close-btn" onclick="toggleExplore()">✖</span>
+  </div>
+
+  <div class="card-container">
+    <div class="card">
+      <div class="card-img" style="background-image:url('images/pexels-photo-413959.jpeg')"></div>
+      <h3>Browse Profiles</h3>
+      <p>1200+ verified profiles</p>
+      <button class="detail-btn">More Details</button>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background-image:url('images/istockphoto-1432006104-612x612.webp')"></div>
+      <h3>Wedding page</h3>
+      <p>Make Reservation</p>
+      <button class="detail-btn">More Details</button>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background-image:url('images/istockphoto-929904308-612x612.webp')"></div>
+      <h3>All Services</h3>
+      <p>Catering, Stage Decor Etc..</p>
+      <button class="detail-btn">More Details</button>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background-image:url('images/free-photo-of-close-up-of-couple-showing-rings-on-hands.jpeg')"></div>
+      <h3>Join Us</h3>
+      <p>Join Us for More</p>
+      <button class="detail-btn">More Details</button>
+    </div>
+  </div>
+</div>
+</div>
+ <div class="container">
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <img src="images/pexels-photo-1130624.jpeg" alt="User">
+      <ul>
+        <li><span>📊</span><a href="dashboard.html">dashboard </a></li>
+        <li class="active"><span>👤</span>Profile</li>
+        <li id="interestBtn"><span>❤️</span>Interest</li>
+         <li id="chatListBtn"><span>💬</span>Chat List</li>
+        <li id="planBtn"><span>📅</span>Plan</li>
+        <li id="logoutBtn"><span>↪️</span><a href="index.html">Logout</a></li>
+      </ul>
+    </div>
+<!-- Interest Modal -->
+<div id="interestModal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn" id="closeInterest">&times;</span>
+    <h3>Interested On You ❤️</h3>
+    <div class="img-grid">
+      <img src="images/pexels-photo-1081606.jpeg" alt="">
+      <img src="images/pexels-photo-1760900.webp" alt="">
+      <img src="images/pexels-photo-1043473.jpeg" alt="">
+    </div>
+    <h3>Your Wish ❤️</h3>
+    <div class="img-grid">
+      <img src="images/pexels-photo-1760900.webp" alt="">
+      <img src="images/pexels-photo-769732.jpeg" alt="">
+    </div>
+  </div>
+</div>
+<!--chat-->
+<div class="modal-bg" id="modalBg"></div>
+<div class="small-chat-box" id="chatModal" style="display:none;">
+  <button class="close" id="closeBtn">&times;</button>
+  <span class="icon">&#128172;</span>
+  <div class="empty-text">Your Chat List Is Empty Now</div>
+</div>
+<!--plan-->
+<div class="modal-bg" id="modalBgPlan"></div>
+<div class="plan-modal" id="planModal" style="display:none;">
+  <button class="close" id="closePlanBtn">&times;</button>
+  <div class="plan-modal-title">
+    <span style="font-size:1.5em;">📅</span> <b>PLAN</b>
+  </div>
+  <div class="plan-details-container">
+    <div class="plan-card">
+      <div class="plan-label">SILVER</div>
+      <div class="plan-desc">Printer Took A Type And Scrambled</div>
+      <div class="plan-profile-view">
+        <b>500 Profile View</b> <span style="font-size:1.1em;">🚀</span>
+      </div>
+      <div class="plan-price">
+        <span style="font-weight:bold; font-size:1.4em;">$250</span><span style="color:gray;">/Month</span>
+      </div>
+      <ul class="plan-features">
+        <li>500 Premium Profiles view /mo</li>
+        <li>Free user profile can view</li>
+        <li>View contact details</li>
+        <li>Send interest</li>
+        <li>Start Chat</li>
+      </ul>
+    </div>
+    <div class="current-plan-card">
+      <div style="font-weight:bold; margin-bottom:6px;">Current Plan</div>
+      <div>Plan name: <b>Silver</b></div>
+      <div>Validity: <b>6 Months</b></div>
+      <div>Valid Till <b>15 April 2025</b></div>
+      <div class="plan-icon" style="margin:14px 0;">
+        <span style="font-size:2em;">🚀</span>
+      </div>
+      <button class="upgrade-btn">Upgrade Plan</button>
+    </div>
+  </div>
+</div>
+
+
+    <!-- Profile Content -->
+    <div class="profile-section">
+      <h2>My Profile 👤</h2>
+      <div class="profile-details">
+        <p><strong>Name :</strong> Eleanor Pena</p>
+        <p><strong>ID :</strong> ABC9876532</p>
+        <p><strong>DOB :</strong> 05-05-2000</p>
+        <p><strong>Age :</strong> 25</p>
+        <p><strong>Gender :</strong> Female</p>
+        <p><strong>Address :</strong> 1/3, Church street, Central Chennai</p>
+        <p><strong>Religion :</strong> Christion</p>
+        <p><strong>Caste :</strong> Nadar</p>
+        <p><strong>Qualification :</strong> B.E (ECE)</p>
+        <p><strong>Work :</strong> Office chennai</p>
+        <p><strong>Status :</strong> Single</p>
+        <p><strong>Horoscope :</strong> Pisces</p>
+      </div>
+      <button class="update-btn">Update Profile</button>
+    </div>
+  </div>
+     <!-- New Request Section -->
+      <div class="request-section">
+        <h2>New Request</h2>
+
+        <div class="request-card">
+          <div class="request-left">
+            <img src="images/pexels-photo-2379005.jpeg" alt="John">
+            <div class="request-info">
+              <h3>John Smith</h3>
+              <p>Age: 21</p>
+              <p>Height: 5.7</p>
+              <p>Job: Working</p>
+              <p>City: Chennai</p>
+              <button class="view-btn">View Profile</button>
+            </div>
+          </div>
+          <div class="request-right">
+            <div class="btn-group">
+              <button class="add-btn">Add</button>
+              <button class="remove-btn">Remove</button>
+            </div>
+            <p class="request-time">Request on: 10:30 AM, 18 April 2025</p>
+          </div>
+        </div>
+
+        <div class="request-card">
+          <div class="request-left">
+            <img src="images/pexels-photo-2814239.jpeg" alt="Smith">
+            <div class="request-info">
+              <h3>Smith K</h3>
+              <p>Age: 25</p>
+              <p>Height: 5.9</p>
+              <p>Job: Working</p>
+              <p>City: Chennai</p>
+              <button class="view-btn">View Profile</button>
+            </div>
+          </div>
+          <div class="request-right">
+            <div class="btn-group">
+              <button class="add-btn">Add</button>
+              <button class="remove-btn">Remove</button>
+            </div>
+            <p class="request-time">Request on: 11:30 AM, 18 April 2025</p>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+<!--flow chart-->
+<div class="chart-title">Profile Views</div>
+  <div class="chart-container">
+    <canvas id="profileViews"></canvas>
+  </div>
+
+
+<!-- Footer Section -->
+<footer class="footer">
+  <div class="footer-container">
+    
+    <!-- Get in Touch -->
+    <div class="footer-col">
+      <h4>Get In Touch</h4>
+      <p><i class="fa fa-map-marker"></i> 123 road, Chennai</p>
+      <p><i class="fa fa-phone"></i> 9876543210</p>
+      <p><i class="fa fa-envelope"></i> abcmatrimony@gmail.com</p>
+    </div>
+
+    <!-- Resources -->
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Guide</a></li>
+      </ul>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Safety Information</a></li>
+        <li><a href="#">Cancellation Options</a></li>
+      </ul>
+    </div>
+
+    <!-- Social Links -->
+    <div class="footer-col">
+      <h4>FOLLOW US</h4>
+      <div class="social-icons">
+        <a href="#"><img src="images/instagram.png" height="50px" width="50px" alt="instagram"></a>
+        <a href="#"><img src="images/whatsapp.png"  height="50px" width="50px" alt="whatsapp"></i></a>
+        <a href="#"><img src="images/facebook.png"  height="50px" width="50px" alt="facebook"></a>
+      </div>
+    </div>
+
+      <!-- Download App -->
+<div class="footer-col">
+  <h4>Download Our APP</h4>
+  <div class="app-links">
+    <a href="#"><img src="images/app.PNG" height="70px" width="100px"  alt="Google Play"></a>
+  </div>
+</div>
+  </div>
+</footer>
+
+
+ <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    const ctx = document.getElementById('profileViews').getContext('2d');
+    const data = {
+      labels: ['', '', '', '', '', '', '', ''],
+      datasets: [{
+        label: 'Profile Views',
+        data: [0, 10, 15, 25, 35, 39, 39, 39],
+        borderColor: '#14206e',
+        backgroundColor: 'rgba(20,32,110,0.1)',
+        fill: false,
+        tension: 0, // straight lines
+        pointRadius: 0 // no visible dots
+      }]
+    };
+
+    const options = {
+      plugins: {
+        legend: {
+          display: false
+        },
+        title: {
+          display: false
+        }
+      },
+      scales: {
+        x: {
+          display: false // hide X axis numbers
+        },
+        y: {
+          display: true,
+          beginAtZero: true,
+          min: 0,
+          max: 80,
+          grid: {
+            color: '#bbb',
+            drawBorder: false
+          },
+          ticks: {
+            stepSize: 10
+          }
+        }
+      }
+    };
+
+    new Chart(ctx, {
+      type: 'line',
+      data: data,
+      options: options
+    });
+    // Interest modal
+const interestBtn = document.getElementById("interestBtn");
+const interestModal = document.getElementById("interestModal");
+const closeInterest = document.getElementById("closeInterest");
+
+interestBtn.addEventListener("click", function(e) {
+  e.preventDefault();
+  interestModal.style.display = "block";
+});
+
+closeInterest.addEventListener("click", function() {
+  interestModal.style.display = "none";
+});
+
+window.addEventListener("click", function(e) {
+  if (e.target === interestModal) {
+    interestModal.style.display = "none";
+  }
+});
+//chat
+const chatListBtn = document.getElementById('chatListBtn');
+const modalBg = document.getElementById('modalBg');
+const chatModal = document.getElementById('chatModal');
+const closeBtn = document.getElementById('closeBtn');
+
+chatListBtn.onclick = function() {
+  chatModal.style.display = 'block';
+  modalBg.style.display = 'block';
+}
+closeBtn.onclick = function() {
+  chatModal.style.display = 'none';
+  modalBg.style.display = 'none';
+}
+modalBg.onclick = function() {
+  chatModal.style.display = 'none';
+  modalBg.style.display = 'none';
+}
+//plan
+const planBtn = document.getElementById('planBtn');
+const modalBgPlan = document.getElementById('modalBgPlan');
+const planModal = document.getElementById('planModal');
+const closePlanBtn = document.getElementById('closePlanBtn');
+
+planBtn.onclick = function() {
+  planModal.style.display = 'block';
+  modalBgPlan.style.display = 'block';
+}
+closePlanBtn.onclick = function() {
+  planModal.style.display = 'none';
+  modalBgPlan.style.display = 'none';
+}
+modalBgPlan.onclick = function() {
+  planModal.style.display = 'none';
+  modalBgPlan.style.display = 'none';
+}
+document.getElementById('logoutBtn').onclick = function() {
+  window.location.href = 'index.html';
+}
+</script>
+
+</body>
+</html>

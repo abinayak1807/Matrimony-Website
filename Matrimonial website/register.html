@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style1.css">
+  <script src="script.js"></script>
+<style>
+    body {
+      background-color: #e7e4f5;
+      font-family: Arial, sans-serif;
+      margin: 0;
+    }
+    .main-title {
+      text-align: center;
+      margin-top: 22px;
+      margin-bottom: 0;
+      letter-spacing: 2px;
+      font-weight: bold;
+      color: #203082;
+      font-size: 1.13em;
+    }
+    .main-title span {
+      color: #31c17c;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+    .register-card {
+      max-width: 700px;
+      width: 96vw;
+      margin: 32px auto 18px auto;
+      background: #f5f3f3;
+      border-radius: 12px;
+      box-shadow: 0 6px 24px rgba(32,32,80,0.12);
+      padding: 30px 22px 30px 22px;
+      text-align: left;
+    }
+    .section-title {
+      text-align: center;
+      color: #203082;
+      font-size: 1.07em;
+      font-weight: bold;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+    }
+    form {
+      width: 100%;
+    }
+    .form-row {
+      display: flex;
+      gap: 18px;
+      margin-bottom: 14px;
+    }
+    .form-group {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    label {
+      margin-bottom: 4px;
+      font-size: 0.98em;
+      color: #35354e;
+    }
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="date"] {
+      padding: 7px 10px;
+      border: 1px solid #babed5;
+      border-radius: 5px;
+      background: #c5c5c7;
+      font-size: 1em;
+      margin-bottom: 0;
+      box-sizing: border-box;
+    }
+    .file-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 10px;
+    }
+    input[type="file"] {
+      font-size: 0.95em;
+    }
+    .form-actions {
+      text-align: center;
+      margin-top: 18px;
+    }
+    .register-btn {
+      background: #203082;
+      color:white;
+      font-weight: bold;
+      padding: 12px 46px;
+      border: none;
+      border-radius: 5px;
+      font-size: 1.09em;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(32,32,80,0.09);
+      transition: background 0.19s;
+    }
+    .register-btn:hover {
+      background: #182053;
+    }
+    @media (max-width: 760px) {
+      .register-card {
+        max-width: 98vw;
+        padding: 14vw 3vw 14vw 3vw;
+      }
+      .form-row {
+        flex-direction: column;
+        gap: 0;
+      }
+      .file-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 5px;
+      }
+      .form-actions {
+        margin-top: 28px;
+      }
+    }
+   
+  </style>
+</head>
+<body>
+ <!-- TOP NAV -->
+  <div class="top-bar">
+    <div class="top-left"><img src="images/logo1.PNG" height="60px" alt=""> Wedding Matrimony</div>
+    <div class="top-right">
+      <a href="index.html">About</a>
+      <a href="#" id="faqBtn">FAQ</a> 
+      <a href="#" id="contactBtn">Contact</a>
+      <a href="#"><img src="images/profile (1).png" height="60px"></a>
+    </div>
+  </div>
+
+  <!-- SECOND NAV -->
+  <nav class="main-navbar">
+    <strong class="brand2"><img src="images/logo2.PNG" alt="">Wedding Matrimony</strong>
+    <div class="menu">
+      <a href="#" onclick="toggleExplore()">Explore ⮟</a>
+      <a href="plans.html">Plans</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="dashboard.html">Dashboard</a>
+    </div>
+    <button class="register-btn" type="button" onclick="window.location.href='register.html'">Register</button>
+  </nav>
+  <!--contanct form-->
+ <div id="contactDropdown" class="contact-dropdown">
+   <div class="container">
+        <h2>CONTACT TO US EASY AND FAST</h2>
+        <div class="form-area">
+            <div class="form-decor">
+                <img src="images/contact logo.PNG" alt="Butterflies" class="butterflies">
+            </div>
+            <form>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name">
+                    </div>
+                    <div class="form-group">
+                        <label for="mail">Mail-Id</label>
+                        <input type="email" id="mail">
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="text" id="phone">
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message"></textarea>
+                    </div>
+                </div>
+                <button type="submit" class="send-btn">Send Enquiry</button>
+            </form>
+        </div>
+    </div>
+  </div>
+</div>
+
+<!-- faq dropdown (place after navbar) -->
+<div id="faqDropdown" class="faq-dropdown">
+  <span id="closeFaq" class="close-btn">×</span>
+  <h3>Frequently Asked Questions</h3>
+
+  <div class="accordion-item">
+    <div class="accordion-header">How Matrimony Works ? <span class="icon">+</span></div>
+    <div class="accordion-body">Lorem ipsum dolor sit amet, consectetur adipiscing elit.</div>
+  </div>
+  <div class="accordion-item">
+      <div class="accordion-header">Printing and typesetting industry? <span class="icon">+</span></div>
+      <div class="accordion-body">Lorem ipsum text...</div>
+  </div>
+  <div class="accordion-item">
+      <div class="accordion-header">Why do we use it? <span class="icon">+</span></div>
+      <div class="accordion-body">It is a long established fact...</div>
+  </div>
+  <div class="accordion-item">
+      <div class="accordion-header">There are many variants of passages?<span class="icon">+</span></div>
+      <div class="accordion-body">Lorem ipsum text...</div>
+  </div>
+  <div class="accordion-item">
+      <div class="accordion-header">Where can i get some? <span class="icon">+</span></div>
+      <div class="accordion-body">It is a long established fact...</div>
+  </div>
+</div>
+
+<!-- SLIDE-DOWN EXPLORE PANEL -->
+<div id="exploreOverlay" class="explore-overlay">
+  <div class="overlay-header">
+    <h2>Explore Category</h2>
+    <span class="close-btn" onclick="toggleExplore()">✖</span>
+  </div>
+
+  <div class="card-container">
+    <div class="card">
+      <div class="card-img" style="background-image:url('images/pexels-photo-413959.jpeg')"></div>
+      <h3>Browse Profiles</h3>
+      <p>1200+ verified profiles</p>
+      <button class="detail-btn">More Details</button>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background-image:url('images/istockphoto-1432006104-612x612.webp')"></div>
+      <h3>Wedding page</h3>
+      <p>Make Reservation</p>
+      <button class="detail-btn">More Details</button>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background-image:url('images/istockphoto-929904308-612x612.webp')"></div>
+      <h3>All Services</h3>
+      <p>Catering, Stage Decor Etc..</p>
+      <button class="detail-btn">More Details</button>
+    </div>
+    <div class="card">
+      <div class="card-img" style="background-image:url('images/free-photo-of-close-up-of-couple-showing-rings-on-hands.jpeg')"></div>
+      <h3>Join Us</h3>
+      <p>Join Us for More</p>
+      <button class="detail-btn">More Details</button>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  <div class="main-title">
+    FREE <span>REGISTER</span>
+  </div>
+  <div class="register-card">
+    <div class="section-title">Personal Information</div>
+    <form>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Full Name</label>
+          <input type="text" name="fullname" required>
+        </div>
+        <div class="form-group">
+          <label>Date of birth</label>
+          <input type="date" name="dob" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Age</label>
+          <input type="text" name="age">
+        </div>
+        <div class="form-group">
+          <label>Gender</label>
+          <input type="text" name="gender">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Father's Name</label>
+          <input type="text" name="father">
+        </div>
+        <div class="form-group">
+          <label>Mother's Name</label>
+          <input type="text" name="mother">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Family/Members</label>
+          <input type="text" name="family">
+        </div>
+        <div class="form-group">
+          <label>Address</label>
+          <input type="text" name="address">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>PIN Code</label>
+          <input type="text" name="pin">
+        </div>
+        <div class="form-group">
+          <label>District</label>
+          <input type="text" name="district">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Caste</label>
+          <input type="text" name="caste">
+        </div>
+        <div class="form-group">
+          <label>Religion</label>
+          <input type="text" name="religion">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Mobile Number</label>
+          <input type="text" name="mobile">
+        </div>
+        <div class="form-group">
+          <label>Mail-Id</label>
+          <input type="email" name="email">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Rassi</label>
+          <input type="text" name="rassi">
+        </div>
+        <div class="form-group">
+          <label>Rassi</label>
+          <input type="text" name="rassi2">
+        </div>
+      </div>
+      <div class="section-title">Professional Information</div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Educational Qualification</label>
+          <input type="text" name="education">
+        </div>
+        <div class="form-group">
+          <label>Work</label>
+          <input type="text" name="work">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Hobby</label>
+          <input type="text" name="hobby">
+        </div>
+        <div class="form-group">
+          <label>location</label>
+          <input type="text" name="location">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>New Password</label>
+          <input type="password" name="password">
+        </div>
+      </div>
+      <div class="file-row">
+        <label>Upload Your Profile Photo <input type="file" name="profile_photo"></label>
+        <label>Upload Your Horoscope Photo <input type="file" name="horoscope_photo"></label>
+      </div>
+      <div class="form-actions">
+        <button type="submit" class="register-btn">Register Now</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Footer Section -->
+<footer class="footer">
+  <div class="footer-container">
+    
+    <!-- Get in Touch -->
+    <div class="footer-col">
+      <h4>Get In Touch</h4>
+      <p><i class="fa fa-map-marker"></i> 123 road, Chennai</p>
+      <p><i class="fa fa-phone"></i> 9876543210</p>
+      <p><i class="fa fa-envelope"></i> abcmatrimony@gmail.com</p>
+    </div>
+
+    <!-- Resources -->
+    <div class="footer-col">
+      <h4>Resources</h4>
+      <ul>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Guide</a></li>
+      </ul>
+    </div>
+
+    <!-- Support -->
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Safety Information</a></li>
+        <li><a href="#">Cancellation Options</a></li>
+      </ul>
+    </div>
+
+    <!-- Social Links -->
+    <div class="footer-col">
+      <h4>FOLLOW US</h4>
+      <div class="social-icons">
+        <a href="#"><img src="images/instagram.png" height="50px" width="50px" alt="instagram"></a>
+        <a href="#"><img src="images/whatsapp.png"  height="50px" width="50px" alt="whatsapp"></i></a>
+        <a href="#"><img src="images/facebook.png"  height="50px" width="50px" alt="facebook"></a>
+      </div>
+    </div>
+
+      <!-- Download App -->
+<div class="footer-col">
+  <h4>Download Our APP</h4>
+  <div class="app-links">
+    <a href="#"><img src="images/app.PNG" height="70px" width="100px"  alt="Google Play"></a>
+  </div>
+</div>
+</div>
+</footer>
+</body>
+</html>
